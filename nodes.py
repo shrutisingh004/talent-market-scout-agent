@@ -53,36 +53,69 @@ def intake(state: AgentState) -> dict:
     return update
 
 def ask_user(state: AgentState) -> dict:
-    # interrupt() pauses the graph. On resume this node runs again from the top, so there is deliberately no LLM call in here.
     answer = interrupt({"questions": state["questions"]})
     record = {"questions": state["questions"], "answer": answer}
     return {"history": state.get("history", []) + [record], "questions": []}
 
-FETCH_PROMPT = """Find job postings for this hiring request by calling
-search_jobs 2 or 3 times with different title variants.
-Role: {role}
-Seniority: {seniority}
+MIN_POSTINGS = 30 
+MAX_RETRIES = 2
+DAYS = [30, 60, 90]
+
+class Titles(BaseModel):
+    titles: list[str] = Field(min_length=1, max_length=4)
+
+def plan(state: AgentState) -> dict:
+    attempt = state.get("attempts", 0)
+    hint = "close variants" if attempt == 0 else "broader and related titles"
+    result = get_llm().with_structured_output(Titles).invoke(
+        f"List up to 4 job title {hint} for: {state.get('seniority', '')} "
+        f"{state['role']}. Plain job titles only.")
+    return {"search_plan": {
+        "titles": result.titles,
+        "where": state["location"] if attempt < MAX_RETRIES else "",
+        "max_days_old": DAYS[attempt],
+        "target": MIN_POSTINGS,
+    }}
+
+def title_matches(title: str, searched: list[str]) -> bool:
+    """True if every word of at least one searched title is in the job title."""
+    title = title.lower()
+    return any(all(w in title for w in t.lower().split()) for t in searched)
+
+FETCH_PROMPT = """Call search_jobs to collect postings for this plan.
+Make one call per title. You may also request page 2 for the main title.
+Titles: {titles}
 Work mode: {work_mode}
-Location: {location}
-Country code: {country}
-Look at postings from the last 30 days."""
+Country code: {country}"""
 
 def fetch(state: AgentState) -> dict:
-    # The model decides what to search for; the code runs the tool.
+    # The model decides how to call the tool and the code runs it.
+    search = state["search_plan"]
     llm = get_llm().bind_tools([search_jobs], tool_choice="any")
-    fields = ["role", "seniority", "work_mode", "location", "country"]
-    reply = llm.invoke(FETCH_PROMPT.format(**{f: state.get(f, "") for f in fields}))
+    reply = llm.invoke(FETCH_PROMPT.format(
+        titles=search["titles"], work_mode=state.get("work_mode", ""),
+        country=state["country"]))
 
-    postings, errors, seen = [], [], set()
-    for call in reply.tool_calls[:4]:
-        args = {**call["args"], "country": state["country"]}
+    postings = list(state.get("postings", []))
+    errors = list(state.get("errors", []))
+    total = state.get("total_matches", 0)
+    seen = {dedupe_key(job) for job in postings}
+    for call in reply.tool_calls[:6]:
+        # Country, place and dates come from the plan, not from the model
+        args = {**call["args"], "country": state["country"],
+                "where": search["where"], "max_days_old": search["max_days_old"]}
         result = search_jobs.invoke(args)
         if result["error"]:
             errors.append(result["error"])
+        total = max(total, result.get("total", 0))
         for job in result["postings"]:
-            # The same advert is often listed twice under different ids
-            key = tuple(job[k].strip().lower() for k in ("title", "company", "location"))
-            if key not in seen:
+            key = dedupe_key(job)
+            if key not in seen and title_matches(job["title"], search["titles"]):
                 seen.add(key)
                 postings.append(job)
-    return {"postings": postings, "errors": errors}
+    return {"postings": postings, "errors": errors, "total_matches": total,
+            "attempts": state.get("attempts", 0) + 1}
+
+def dedupe_key(job: dict) -> tuple:
+    """The same advert is often listed twice under different ids."""
+    return tuple(job[k].strip().lower() for k in ("title", "company", "location"))

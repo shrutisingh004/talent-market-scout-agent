@@ -1,4 +1,5 @@
-from typing import TypedDict
+import operator
+from typing import TypedDict, Annotated
 
 class AgentState(TypedDict, total=False):
     request: str
@@ -13,3 +14,8 @@ class AgentState(TypedDict, total=False):
     assumptions: list[str]
     postings: list[dict]  # de-duplicated job postings
     errors: list[str]     # API problems, reported instead of crashing
+    search_plan: dict     # titles, location, date range, target
+    attempts: int         
+    total_matches: int
+    batch_results: Annotated[list, operator.add]
+    brief: dict  
