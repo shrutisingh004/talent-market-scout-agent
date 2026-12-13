@@ -6,7 +6,6 @@ into an evidence-backed talent market brief.
 **Status:** work in progress. Intake, clarifying pause and job fetching work.
 
 ## Setup
-Needs Python 3.10 or newer.
 
     python -m venv .venv
     source .venv/bin/activate      # Windows: .venv\Scripts\activate
