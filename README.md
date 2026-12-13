@@ -3,8 +3,6 @@
 A human-in-the-loop agent (LangGraph + LangChain) that turns a hiring request
 into an evidence-backed talent market brief.
 
-**Status:** work in progress. Intake, clarifying pause and job fetching work.
-
 ## Setup
 
     python -m venv .venv
