@@ -1,0 +1,52 @@
+{
+  "summary": "Analysis of 158 relevant postings for Software Engineers in Texas shows active demand led by employers including IBM, Maximus, Oracle, Revature, and Amazon. The median pay is USD 138,120 with the middle 50% earning between USD 123,550 and 162,800 a year, based on the 24% of postings disclosing pay. Top requested skills across the market comprise java, angular, javascript, react, red hat, .net, aws, and python.",
+  "insights": [
+    {
+      "finding": "158 relevant postings analysed, dated 2026-11-13 to 2026-12-13. Largest single search matched 4054 adverts.",
+      "confidence": "High",
+      "postings": 158
+    },
+    {
+      "finding": "Top hiring employers: IBM (11), Maximus (8), Oracle (7), Revature (6), Amazon (6)",
+      "confidence": "High",
+      "postings": 158
+    },
+    {
+      "finding": "Median pay USD 138,120; middle 50% is USD 123,550 - 162,800 a year. 24% of postings disclose pay.",
+      "confidence": "Medium",
+      "postings": 38
+    },
+    {
+      "finding": "Most-requested skills: java (14), angular (9), javascript (9), react (9), red hat (9), .net (7), aws (7), python (6)",
+      "confidence": "Medium",
+      "postings": 158
+    }
+  ],
+  "suggested_title": "Software Engineer",
+  "salary_band": "USD 123,550 - 162,800 a year",
+  "top_skills": [
+    "java",
+    "angular",
+    "javascript",
+    "react",
+    "red hat"
+  ],
+  "hiring_outlook": "Competitive",
+  "outlook_reason": "Multiple major technology and consulting employers are actively recruiting for core proficiencies like java and angular across thousands of adverts.",
+  "questions_and_answers": [
+    {
+      "questions": [
+        "What engineering discipline are you hiring for (e.g., Software, Mechanical, Civil)?",
+        "Are you targeting the entire state of Texas or a specific city?"
+      ],
+      "answer": "Software engineer, whole state"
+    }
+  ],
+  "postings_analysed": 158,
+  "assumptions": [
+    "Country is United States based on the state of Texas.",
+    "Pay is annual, in USD.",
+    "Final search: ['Software Developer', 'Software Development Engineer', 'Application Developer', 'Full Stack Engineer'], Texas, last 30 days, 1 fetch(es)."
+  ],
+  "errors": []
+}
