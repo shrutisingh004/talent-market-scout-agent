@@ -1,10 +1,10 @@
 # Talent Market Scout Agent
 
-A human-in-the-loop agent (LangGraph + LangChain) that turns a hiring request
-into an evidence-backed talent market brief.
+A human-in-the-loop agent (LangGraph + LangChain) that turns a hiring request into an evidence-backed talent market brief.
 
-It asks clarifying questions, lets you approve the search plan, fetches real
-postings from Adzuna, and writes a brief with confidence tags.
+It asks clarifying questions, lets you approve the search plan, fetches real postings from Adzuna, and writes a brief with confidence tags.
+
+**Live demo:** https://joveo-talent-market-scout-agent.streamlit.app/
 
 ## Setup
 Needs Python 3.10 or newer.
