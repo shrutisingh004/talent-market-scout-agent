@@ -32,8 +32,6 @@ Both use `interrupt()` and resume with `Command(resume=...)` on the same thread,
 | Salary | 30+ salaries and 30%+ disclosure | 10+ salaries otherwise | under 10 |
 | Skills | never | 30+ postings | under 30 |
 
-These are practical judgements, not statistically tested limits. Skills never reach High because the source text is incomplete.
-
 ## Failure modes
 
 - **Skills are undercounted:** Adzuna returns shortened descriptions.
@@ -46,8 +44,7 @@ These are practical judgements, not statistically tested limits. Skills never re
 
 ## What's next
 
-- Add a second job source or fuller descriptions.
-- Match near-duplicate postings more accurately.
-- Convert currencies using a dated exchange rate.
-- Store preferences per user and keep paused runs across restarts.
-- Test skill extraction and relevance against hand-labelled postings, then adjust the thresholds.
+- Adding a second job source or fuller descriptions.
+- Matching near-duplicate postings more accurately.
+- Converting currencies using a dated exchange rate.
+- Storing preferences per user and keep paused runs across restarts.
