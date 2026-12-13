@@ -1,8 +1,11 @@
+import json
+import os
 import sys
 import uuid
 from dotenv import load_dotenv
 from langgraph.types import Command
 from graph import build_graph
+from report import to_markdown
 
 def main():
     load_dotenv()
@@ -20,12 +23,13 @@ def main():
     if "postings" not in result:
         print("Could not understand the role or country. Please try again.")
         return
-    print(f"\nFound {len(result['postings'])} unique postings")
-    for job in result["postings"][:5]:
-        print(f"  {job['title']} | {job['company']} | {job['location']}")
-    for error in result["errors"]:
-        print("Warning:", error)
-
+    markdown = to_markdown(result["brief"])
+    os.makedirs("outputs", exist_ok=True)
+    with open("outputs/brief.json", "w", encoding="utf-8") as file:
+        json.dump(result["brief"], file, indent=2, ensure_ascii=False)
+    with open("outputs/brief.md", "w", encoding="utf-8") as file:
+        file.write(markdown)
+    print("\n" + markdown)
 
 if __name__ == "__main__":
     main()
