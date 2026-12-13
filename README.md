@@ -3,12 +3,12 @@
 A human-in-the-loop agent (LangGraph + LangChain) that turns a hiring request
 into an evidence-backed talent market brief.
 
-## Setup
+## Setup (Windows)
 
     python -m venv .venv
-    source .venv/bin/activate      # Windows: .venv\Scripts\activate
+    .venv\Scripts\activate     
     pip install -r requirements.txt
-    cp .env.example .env           # Windows: copy .env.example .env
+    copy .env.example .env          
 
 Add your keys to `.env`:
 - Gemini: https://aistudio.google.com/apikey
