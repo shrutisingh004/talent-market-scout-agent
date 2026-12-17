@@ -10,9 +10,9 @@ It asks clarifying questions, lets you approve the search plan, fetches real pos
 Needs Python 3.10 or newer.
 
     python -m venv .venv
-    source .venv/bin/activate      # Windows: .venv\Scripts\activate
+    .venv\Scripts\activate
     pip install -r requirements.txt
-    cp .env.example .env           # Windows: copy .env.example .env
+    copy .env.example .env
 
 Add your keys to `.env`:
 - Gemini: https://aistudio.google.com/apikey
@@ -47,6 +47,3 @@ graph TD
 | Demand | 50+ relevant postings | 20-49 | under 20 |
 | Salary | 30+ with pay and 30%+ disclose | 10+ with pay | fewer |
 | Skills | never (descriptions are cut short) | 30+ postings | fewer |
-
-A median needs a reasonable sample, and pay seen in only a few adverts may
-not represent the market.
